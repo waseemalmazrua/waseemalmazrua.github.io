@@ -1,557 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Waseem Almazrua - AI Engineer specializing in Applied GenAI & Healthcare AI Systems">
-  <title>Waseem Almazrua | AI Engineer</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      /* ── palette ── */
-      --primary-color: #1A5C96;
-      --primary-deep:  #124470;
-      --primary-soft:  #DCE9F5;
-      --accent-clay:   #F5E1CE;
-      --accent-clay-ink: #96562A;
-
-      --text-dark:  #16212B;
-      --text-light: #55606C;
-      --text-muted: #8A929B;
-
-      --bg-light:  #FAF5EF;
-      --bg-alt:    #F3EBE1;
-      --white:     #FFFFFF;
-      --line:      #E7DED2;
-
-      --shadow-sm: 0 1px 2px rgba(22,33,43,0.04);
-      --shadow-md: 0 1px 2px rgba(22,33,43,0.04), 0 10px 28px rgba(22,33,43,0.06);
-      --shadow-lg: 0 2px 4px rgba(22,33,43,0.04), 0 18px 44px rgba(22,33,43,0.08);
-      --shadow-hover: 0 20px 48px rgba(18,68,112,0.14);
-
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-    body {
-      font-family: var(--font-body);
-      line-height: 1.65;
-      color: var(--text-light);
-      background: var(--bg-light);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-dark); letter-spacing: -0.03em; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-    /* ── HEADER ── */
-    header {
-      background: rgba(253,251,247,0.88);
-      backdrop-filter: blur(12px);
-      box-shadow: none;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--line);
-    }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
-    .logo {
-      font-family: var(--font-display);
-      font-size: 1.75rem; font-weight: 800;
-      color: var(--primary-color);
-      letter-spacing: -1px;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; color: var(--text-dark); font-weight: 500;
-      font-size: 0.95rem; transition: color 0.25s; position: relative; padding: 0.5rem 0;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
-      background: var(--primary-color); transition: width 0.3s;
-    }
-    .nav-links a:hover { color: var(--primary-color); }
-    .nav-links a:hover::after { width: 100%; }
-
-    /* ── HERO ── */
-    .hero {
-      background: var(--bg-light);
-      color: var(--text-dark);
-      padding: 9rem 0 7rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background:
-        radial-gradient(680px 340px at 50% -8%, rgba(26,92,150,0.10), transparent 70%),
-        radial-gradient(520px 300px at 88% 20%, rgba(245,225,206,0.55), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 1; }
-    .hero h1 {
-      font-size: 4rem; font-weight: 800; margin-bottom: 0.75rem;
-      animation: fadeInUp 0.8s ease; letter-spacing: -2.5px; color: var(--text-dark);
-    }
-    .hero h2 {
-      font-size: 1.85rem; font-weight: 600; margin-bottom: 1.5rem;
-      color: var(--primary-color);
-      animation: fadeInUp 0.8s ease 0.2s both; letter-spacing: -0.5px;
-    }
-    .hero p {
-      font-size: 1.15rem; max-width: 760px; margin: 0 auto 3rem;
-      color: var(--text-light);
-      animation: fadeInUp 0.8s ease 0.4s both; line-height: 1.8;
-    }
-    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.6s both; }
-
-    /* ── BUTTONS ── */
-    .btn {
-      padding: 1rem 2.1rem; border-radius: 50px; text-decoration: none;
-      font-family: var(--font-display);
-      font-weight: 600; font-size: 1rem;
-      transition: all 0.25s ease;
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      position: relative; border: none; cursor: pointer; letter-spacing: 0;
-    }
-    .btn-primary {
-      background: var(--primary-color); color: var(--white);
-      box-shadow: 0 8px 20px rgba(18,68,112,0.18);
-    }
-    .btn-primary:hover { background: var(--primary-deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(18,68,112,0.24); }
-    .btn-secondary {
-      background: var(--white); color: var(--primary-color);
-      border: 1.5px solid var(--line); box-shadow: var(--shadow-sm);
-    }
-    .btn-secondary:hover {
-      background: var(--primary-soft); border-color: var(--primary-color);
-      transform: translateY(-2px);
-    }
-    .btn i { font-size: 1.05rem; transition: transform 0.25s; }
-    .btn:hover i { transform: scale(1.1); }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 0; }
-    .section-title {
-      text-align: center; font-size: 2.85rem; font-weight: 800; margin-bottom: 1rem;
-      position: relative; color: var(--text-dark); letter-spacing: -1.5px;
-    }
-    .section-subtitle {
-      text-align: center; font-size: 1.1rem; color: var(--text-light); margin-bottom: 4rem;
-      max-width: 620px; margin-left: auto; margin-right: auto;
-    }
-    .section-title::after {
-      content: ''; display: block; width: 64px; height: 4px;
-      background: var(--primary-color); margin: 1.4rem auto 0; border-radius: 10px;
-    }
-
-    /* ── ABOUT ── */
-    .about-content {
-      max-width: 900px; margin: 0 auto; background: var(--white); padding: 3rem;
-      border-radius: 20px; box-shadow: var(--shadow-lg);
-      border: 1px solid var(--line);
-      position: relative; overflow: hidden;
-    }
-    .about-content::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--primary-color); }
-    .about-content p { font-size: 1.08rem; color: var(--text-light); line-height: 1.85; margin-bottom: 1.5rem; }
-    .about-content p:last-child { margin-bottom: 0; }
-
-    /* ── SKILLS ── */
-    .skills-subhead {
-      font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
-      text-transform: uppercase; letter-spacing: 1.6px; margin: 3.5rem 0 1.5rem;
-      text-align: left;
-    }
-    .skills-subhead:first-of-type { margin-top: 0; }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
-    .skill-card {
-      background: var(--white); padding: 2rem 1.5rem; border-radius: 16px;
-      box-shadow: var(--shadow-md); text-align: center;
-      border: 1px solid var(--line);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      position: relative; overflow: hidden;
-    }
-    .skill-card.featured { border: 1px solid rgba(26,92,150,0.28); }
-    .skill-card::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: var(--primary-soft); opacity: 0; transition: opacity 0.25s; z-index: 0;
-    }
-    .skill-card:hover::before { opacity: 0.45; }
-    .skill-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: rgba(26,92,150,0.35); }
-    .skill-card > * { position: relative; z-index: 1; }
-    .skill-icon {
-      font-size: 2.2rem; color: var(--primary-color);
-      margin-bottom: 1rem; transition: transform 0.25s;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .skill-card:hover .skill-icon { transform: scale(1.08); }
-    .skill-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 700; }
-    .skill-card p { color: var(--text-light); font-size: 0.94rem; }
-
-    /* ══════════════════════════════════════════
-       PORTFOLIO
-    ══════════════════════════════════════════ */
-    .portfolio-section {
-      background: var(--primary-deep);
-      color: var(--white); position: relative; overflow: hidden;
-    }
-    .portfolio-section::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      opacity: 0.35;
-    }
-    .portfolio-content { position: relative; z-index: 1; }
-    .portfolio-section .section-title { color: var(--white); }
-    .portfolio-section .section-subtitle { color: rgba(255,255,255,0.78); }
-    .portfolio-section .section-title::after { background: var(--accent-clay); }
-
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
-
-    .portfolio-card {
-      background: var(--white);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.20);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      border: 1px solid rgba(255,255,255,0.18);
-      display: flex;
-      flex-direction: column;
-    }
-    .portfolio-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
-    }
-
-    .portfolio-card-bar { height: 4px; width: 100%; }
-    .bar-github   { background: #16212B; }
-    .bar-work     { background: var(--primary-color); }
-    .bar-linkedin { background: #0077b5; }
-
-    .portfolio-card-body {
-      padding: 2rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .portfolio-platform {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.9rem;
-    }
-    .platform-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .dot-github   { background: #16212B; }
-    .dot-work     { background: var(--primary-color); }
-    .dot-linkedin { background: #0077b5; }
-
-    .platform-name {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .portfolio-card-body h3 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-    }
-
-    .portfolio-card-body p {
-      color: var(--text-light);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      flex: 1;
-      margin-bottom: 1.75rem;
-    }
-
-    .portfolio-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--primary-color);
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.25s;
-      padding: 0.6rem 1.25rem;
-      border-radius: 50px;
-      background: var(--primary-soft);
-      align-self: flex-start;
-    }
-    .portfolio-link:hover {
-      gap: 0.85rem;
-      background: var(--primary-color);
-      color: var(--white);
-    }
-    .portfolio-link i { transition: transform 0.25s; font-size: 0.85rem; }
-    .portfolio-link:hover i { transform: translateX(3px); }
-
-    /* ── CONTACT ── */
-    .contact-section { background: var(--bg-alt); }
-    .contact-content { max-width: 1000px; margin: 0 auto; }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; margin-bottom: 4rem; }
-    .contact-card {
-      background: var(--white);
-      padding: 2rem 1.5rem; border-radius: 16px; box-shadow: var(--shadow-md);
-      text-align: center; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      border: 1px solid var(--line);
-    }
-    .contact-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: rgba(26,92,150,0.35); }
-    .contact-icon {
-      width: 56px; height: 56px; background: var(--primary-soft); border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--primary-color); font-size: 1.35rem; margin: 0 auto 1rem;
-      transition: all 0.25s;
-    }
-    .contact-card:hover .contact-icon { background: var(--primary-color); color: var(--white); }
-    .contact-card h4 { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; }
-    .contact-card p { font-size: 1.05rem; color: var(--text-dark); font-weight: 600; }
-    .contact-card a { color: var(--text-dark); text-decoration: none; transition: color 0.25s; }
-    .contact-card a:hover { color: var(--primary-color); }
-    .social-links { display: flex; gap: 1.25rem; justify-content: center; padding-top: 3rem; border-top: 1px solid var(--line); }
-    .social-link {
-      width: 56px; height: 56px; background: var(--white);
-      border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      color: var(--text-dark); font-size: 1.35rem; text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: var(--shadow-sm); border: 1px solid var(--line);
-    }
-    .social-link:hover { background: var(--primary-color); color: var(--white); transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary-color); }
-
-    /* ── FOOTER ── */
-    footer { background: var(--text-dark); color: var(--white); text-align: center; padding: 3rem 0; position: relative; }
-    footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--primary-color); }
-    footer p { opacity: 0.75; font-size: 1rem; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
-    :focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .hero { padding: 6rem 0 5rem; }
-      .hero h1 { font-size: 2.5rem; letter-spacing: -1.5px; }
-      .hero h2 { font-size: 1.4rem; }
-      .hero p { font-size: 1.05rem; }
-      .section-title { font-size: 2.1rem; }
-      .nav-links { gap: 1.5rem; font-size: 0.9rem; }
-      .hero-buttons { flex-direction: column; align-items: center; }
-      .btn { width: 100%; max-width: 320px; justify-content: center; }
-      .about-content { padding: 2.5rem 1.5rem; }
-      .social-links { flex-wrap: wrap; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Waseem Almazrua — AI Engineer building agentic AI, RAG pipelines and production AI systems. Riyadh, Saudi Arabia.">
+<title>Waseem Almazrua | AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid #1A5C96;outline-offset:3px}
+body{margin:0;background:#FAF5EF}
+a{color:#16212B}a:hover{color:#1A5C96}
+.u{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.row:hover .rn{color:#1A5C96}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.line{stroke-dasharray:1800;stroke-dashoffset:0;animation:draw 2.4s ease-out}
+.node{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out 1.8s backwards}
+@media (prefers-reduced-motion: reduce){.line,.node{animation:none}}
+</style>
 </head>
 <body>
+<div style="background: #FAF5EF; color: #55606C; font-family: Inter, system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 32px">
 
-  <!-- HEADER -->
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo">WA</div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<nav style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 28px 0">
+<a href="#top" style="text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -1px; color: #16212B">WA<span style="color: #96562A">.</span></a>
+<div style="display: flex; gap: 28px; font-size: 15px">
+<a href="#journey" style="text-decoration: none">Journey</a><a href="#work" style="text-decoration: none">Work</a><a href="#contact" style="text-decoration: none">Contact</a>
+</div>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="container">
-        <h1>Waseem Almazrua</h1>
-        <h2>AI Engineer | GenAI &amp; Agentic Systems</h2>
-        <p>I design and ship production AI systems — LLM agents, RAG pipelines, and applied ML models — end-to-end from prompt/architecture design to deployment, with deep domain focus on healthcare AI.</p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Get In Touch</a>
-          <a href="https://github.com/waseemalmazrua" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> View GitHub</a>
-          <a href="https://waseemalmazrua.github.io/assets/cv/Waseem_Almazrua_AIEngineer_2026.pdf" target="_blank" class="btn btn-secondary"><i class="fas fa-eye"></i> View CV</a>
-          <a href="https://waseemalmazrua.github.io/assets/cv/Waseem_Almazrua_AIEngineer_2026.pdf" download class="btn btn-secondary"><i class="fas fa-download"></i> Download CV</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- HERO -->
+<section id="top" style="padding: 96px 0 24px">
+<p style="margin: 0 0 20px; font-size: 15px; color: #55606C">Waseem Almazrua — AI Engineer, Riyadh</p>
+<h1 style="margin: 0; max-width: 900px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(44px, 7.4vw, 92px); line-height: 1; letter-spacing: -0.045em; color: #16212B">I build AI that works in the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #1A5C96">real world.</span></h1>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 17px">
+<a href="#contact" class="u" style="color: #1A5C96">Get in touch →</a>
+<a href="https://github.com/waseemalmazrua" class="u">GitHub</a>
+<a href="https://waseemalmazrua.github.io/assets/cv/Waseem_Almazrua_AIEngineer_2026.pdf" class="u">CV</a>
+</div>
+</section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <p class="section-subtitle">Turning LLMs and ML models into reliable, production-grade AI systems</p>
-      <div class="about-content">
-        <p>I'm an AI Engineer building agentic AI systems, RAG pipelines, and applied machine learning solutions — with a clinical/healthcare background that gives me an edge in designing AI for high-stakes, regulated domains.</p>
-        <p>My work spans the full AI engineering stack: LLM orchestration and agent design (Pydantic AI), retrieval-augmented generation with vector databases, prompt engineering, model deployment via FastAPI and Docker, and MLOps practices like model drift monitoring and responsible AI. I care about building AI systems that are not just accurate, but explainable, monitored, and production-ready.</p>
-      </div>
-    </div>
-  </section>
+<!-- THE LINE -->
+<div style="padding: 40px 0 72px">
+<svg viewBox="0 0 1200 200" style="width: 100%; height: auto; display: block; overflow: visible" role="img" aria-label="A heartbeat line that turns into a neural network: from healthcare to AI">
+<path class="line" d="M0 110 H260 L290 110 L310 40 L335 170 L360 80 L378 110 H620 C700 110 720 60 780 60 L860 110 L940 50 L1020 120 L1100 70 L1180 100" fill="none" stroke="#16212B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle class="node" cx="310" cy="40" r="7" fill="#96562A"></circle>
+<circle class="node" cx="780" cy="60" r="8" fill="#FAF5EF" stroke="#1A5C96" stroke-width="2.5"></circle>
+<circle class="node" cx="860" cy="110" r="8" fill="#1A5C96"></circle>
+<circle class="node" cx="940" cy="50" r="8" fill="#FAF5EF" stroke="#1A5C96" stroke-width="2.5"></circle>
+<circle class="node" cx="1020" cy="120" r="8" fill="#1A5C96"></circle>
+<circle class="node" cx="1100" cy="70" r="8" fill="#FAF5EF" stroke="#1A5C96" stroke-width="2.5"></circle>
+<path class="node" d="M780 60 L940 50 M860 110 L1020 120 M940 50 L1100 70" fill="none" stroke="#1A5C96" stroke-width="1.5" stroke-dasharray="3 6"></path>
+<text x="318" y="196" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="34" fill="#96562A">healthcare</text>
+<text x="940" y="196" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="34" fill="#1A5C96">AI</text>
+</svg>
+</div>
 
-  <!-- SKILLS -->
-  <section id="skills" style="background: var(--white);">
-    <div class="container">
-      <h2 class="section-title">Technical Skills</h2>
-      <p class="section-subtitle">AI Engineering first — backed by strong ML &amp; data science foundations</p>
+<!-- JOURNEY -->
+<section id="journey" style="padding: 48px 0; border-top: 1px solid #E2D7C9">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 14px; color: #96562A; font-weight: 500">01 — Journey</p>
+<h2 style="margin: 0 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; color: #16212B">From healthcare to <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #1A5C96">AI</span></h2>
+<p style="margin: 0; font-size: 17px; max-width: 340px">A short story about how healthcare shaped the way I build AI.</p>
+</div>
+<div id="video" style="flex: 1.6 1 440px; min-width: 0; position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 20px; background: #F1E7DA url('assets/journey-poster.jpg') center / cover no-repeat; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px">
+<button type="button" id="play" aria-label="Play the journey video" style="width: 76px; height: 76px; border-radius: 50%; border: 2px solid #16212B; background: #FAF5EF; color: #16212B; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+</button>
+<p style="margin: 0; font-size: 15px; color: #16212B" id="soon" hidden>Video coming soon</p>
+</div>
+</div>
+</section>
 
-      <div class="skills-subhead">AI Engineering &amp; GenAI</div>
-      <div class="skills-grid">
-        <div class="skill-card featured">
-          <div class="skill-icon"><i class="fas fa-robot"></i></div>
-          <h3>Agentic AI</h3>
-          <p>Pydantic AI, tool-calling, multi-step agents</p>
-        </div>
-        <div class="skill-card featured">
-          <div class="skill-icon"><i class="fas fa-layer-group"></i></div>
-          <h3>RAG &amp; Vector Search</h3>
-          <p>Pinecone, pgvector, embeddings, retrieval pipelines</p>
-        </div>
-        <div class="skill-card featured">
-          <div class="skill-icon"><i class="fas fa-comments"></i></div>
-          <h3>LLM Engineering</h3>
-          <p>Prompt engineering, Claude/GPT APIs, structured outputs</p>
-        </div>
-        <div class="skill-card featured">
-          <div class="skill-icon"><i class="fas fa-server"></i></div>
-          <h3>AI Systems &amp; MLOps</h3>
-          <p>FastAPI, Docker, BentoML, model drift monitoring, CI/CD</p>
-        </div>
-      </div>
+<!-- WHAT I DO -->
+<section style="padding: 48px 0; border-top: 1px solid #E2D7C9">
+<p style="margin: 0 0 24px; font-size: 14px; color: #96562A; font-weight: 500">02 — What I do</p>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E2D7C9">
+<h3 class="rn" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #16212B">Agentic AI</h3>
+<p style="margin: 0; font-size: 16px">Pydantic AI · tool-calling · multi-step agents</p>
+</div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E2D7C9">
+<h3 class="rn" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #16212B">RAG &amp; vector search</h3>
+<p style="margin: 0; font-size: 16px">Pinecone · pgvector · embeddings</p>
+</div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E2D7C9">
+<h3 class="rn" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #16212B">LLM engineering</h3>
+<p style="margin: 0; font-size: 16px">Claude &amp; GPT APIs · structured outputs</p>
+</div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E2D7C9">
+<h3 class="rn" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #16212B">AI systems &amp; MLOps</h3>
+<p style="margin: 0; font-size: 16px">FastAPI · Docker · BentoML · MLflow · Cloud Run</p>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px">Also: machine learning, deep learning (PyTorch), Python, SQL, data science.</p>
+</section>
 
-      <div class="skills-subhead">Machine Learning &amp; Data Science</div>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fas fa-brain"></i></div>
-          <h3>Machine Learning</h3>
-          <p>Supervised &amp; unsupervised models</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
-          <h3>Deep Learning</h3>
-          <p>CNNs, PyTorch, computer vision</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fab fa-python"></i></div>
-          <h3>Python</h3>
-          <p>Data analysis, ML, automation</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fas fa-database"></i></div>
-          <h3>SQL</h3>
-          <p>Querying &amp; data modeling</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
-          <h3>Data Science</h3>
-          <p>EDA, statistics, visualization</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fas fa-cogs"></i></div>
-          <h3>Cloud &amp; DevOps</h3>
-          <p>Linux, Git, Cloud Run, GCS</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- WORK -->
+<section id="work" style="padding: 48px 0; border-top: 1px solid #E2D7C9">
+<p style="margin: 0 0 24px; font-size: 14px; color: #96562A; font-weight: 500">03 — Work</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
+<a href="https://github.com/waseemalmazrua" style="text-decoration: none; flex: 1 1 300px">
+<span style="display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em">GitHub ↗</span>
+<span style="display: block; margin-top: 6px; font-size: 16px; color: #55606C">AI agents, RAG pipelines and applied ML projects.</span></a>
+<a href="https://www.linkedin.com/in/waseemalmazrua/" style="text-decoration: none; flex: 1 1 300px">
+<span style="display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em">LinkedIn ↗</span>
+<span style="display: block; margin-top: 6px; font-size: 16px; color: #55606C">Experience, certifications and what I'm working on.</span></a>
+</div>
+</section>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="portfolio-section">
-    <div class="portfolio-content">
-      <div class="container">
-        <h2 class="section-title">Portfolio &amp; Projects</h2>
-        <p class="section-subtitle">Explore my work and connect with me</p>
+<!-- CONTACT -->
+<section id="contact" style="padding: 80px 0 64px; border-top: 1px solid #E2D7C9">
+<p style="margin: 0 0 16px; font-size: 14px; color: #96562A; font-weight: 500">04 — Say hello</p>
+<a href="mailto:waseeme900@gmail.com" class="u" style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 6.4vw, 76px); line-height: 1.1; color: #1A5C96; overflow-wrap: anywhere">waseeme900@gmail.com</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 72px; font-size: 14px">
+<span>© 2026 Waseem Almazrua</span>
+<span style="display: flex; gap: 24px"><a href="https://github.com/waseemalmazrua" style="text-decoration: none">GitHub</a><a href="https://www.linkedin.com/in/waseemalmazrua/" style="text-decoration: none">LinkedIn</a><a href="https://linktr.ee/waseemalmazrua" style="text-decoration: none">Linktree</a></span>
+</div>
+</section>
 
-        <div class="portfolio-grid">
+</div>
+</div>
+<script>
+  // Paste your video link here when it's ready (YouTube embed URL or an .mp4 path), e.g.
+  // "https://www.youtube.com/embed/VIDEO_ID"   or   "assets/video/journey.mp4"
+  const VIDEO_URL = "assets/From Healthcare to AI - Collage.mp4";
+  const POSTER = "assets/journey-poster.jpg";
 
-          <!-- GitHub -->
-          <div class="portfolio-card">
-            <div class="portfolio-card-bar bar-github"></div>
-            <div class="portfolio-card-body">
-              <div class="portfolio-platform">
-                <span class="platform-dot dot-github"></span>
-                <span class="platform-name">GitHub</span>
-              </div>
-              <h3>AI Systems &amp; Projects</h3>
-              <p>Explore my open-source AI agents, RAG pipelines, and applied ML projects showcasing production-grade AI engineering and healthcare AI applications.</p>
-              <a href="https://github.com/waseemalmazrua" target="_blank" class="portfolio-link">
-                View Repositories <i class="fas fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- LinkedIn -->
-          <div class="portfolio-card">
-            <div class="portfolio-card-bar bar-linkedin"></div>
-            <div class="portfolio-card-body">
-              <div class="portfolio-platform">
-                <span class="platform-dot dot-linkedin"></span>
-                <span class="platform-name">LinkedIn</span>
-              </div>
-              <h3>Professional Network</h3>
-              <p>Connect with me professionally to learn more about my experience, certifications, and contributions to the AI engineering community.</p>
-              <a href="https://www.linkedin.com/in/waseemalmazrua/" target="_blank" class="portfolio-link">
-                Connect Now <i class="fas fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
-    <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="section-subtitle">Let's connect and discuss opportunities</p>
-      <div class="contact-content">
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-            <h4>Email</h4>
-            <p><a href="mailto:waseeme900@gmail.com">waseeme900@gmail.com</a></p>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon"><i class="fas fa-phone"></i></div>
-            <h4>Phone</h4>
-            <p><a href="tel:+966555056252">0555056252</a></p>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <h4>Location</h4>
-            <p>Riyadh, Saudi Arabia</p>
-          </div>
-        </div>
-        <div class="social-links">
-          <a href="https://github.com/waseemalmazrua" target="_blank" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/waseemalmazrua/" target="_blank" class="social-link" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="https://aviztra.com/portfolio/waseem-almazrua-healthcare-data-statistical-analyst/" target="_blank" class="social-link" title="Portfolio"><i class="fas fa-briefcase"></i></a>
-          <a href="mailto:waseeme900@gmail.com" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 Waseem Almazrua — AI Engineer · Riyadh, Saudi Arabia</p>
-  </footer>
-
+  document.getElementById("play").addEventListener("click", () => {
+    const box = document.getElementById("video");
+    if (!VIDEO_URL) { document.getElementById("soon").hidden = false; return; }
+    const isFile = /\.(mp4|webm|mov)(\?|$)/i.test(VIDEO_URL);
+    box.innerHTML = isFile
+      ? `<video src="${encodeURI(VIDEO_URL)}" poster="${POSTER}" controls autoplay playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#F1E7DA"></video>`
+      : `<iframe src="${VIDEO_URL}${VIDEO_URL.includes("?") ? "&" : "?"}autoplay=1&rel=0" title="From healthcare to AI" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+  });
+</script>
 </body>
 </html>
